@@ -63,8 +63,9 @@ Parameters: <receiver>{,<receiver>} <text to be sent>
 ```
 - 메시지 예제
 ```
+<Command Example>
 PRIVMSG Angel :yes I'm receiving it !
-; Command to send a message to Angel.
+; Angel에게 메시지 보내기
 
 PRIVMSG %#bunny :Hi! I have a problem!
 ; Command to send a message to halfops and chanops on #bunny.
@@ -73,17 +74,12 @@ PRIVMSG @%#bunny :Hi! I have a problem!
 ; Command to send a message to halfops and chanops on #bunny. This command is
 functionally identical to the above command.
 
+<Message Example>
 :Angel PRIVMSG Wiz :Hello are you receiving this message ?
 ; Message from Angel to Wiz.
 
-PRIVMSG jto@tolsun.oulu.fi :Hello !
-; Message to a client on server
-
-PRIVMSG $*.fi :Server tolsun.oulu.fi rebooting.
-; Message to everyone on a server which has a name matching *.fi.
-
-PRIVMSG #*.edu :NSFNet is undergoing work, expect interruptions
-; Message to all users who come from a host which has a name matching *.edu.
+:dan!~h@localhost PRIVMSG #coolpeople :Hi everyone!
+; Message from dan to the channel #coolpeople
 ```
 - 응답코드
   - [ERR_NOSUCHNICK](https://modern.ircdocs.horse/#errnosuchnick-401) (401)
