@@ -86,6 +86,16 @@ PRIVMSG $*.fi :Server tolsun.oulu.fi rebooting.
 PRIVMSG #*.edu :NSFNet is undergoing work, expect interruptions
 ; Message to all users who come from a host which has a name matching *.edu.
 ```
+- 응답코드
+  - [ERR_NOSUCHNICK](https://modern.ircdocs.horse/#errnosuchnick-401) (401)
+  - [ERR_NOSUCHSERVER](https://modern.ircdocs.horse/#errnosuchserver-402) (402)
+  - [ERR_CANNOTSENDTOCHAN](https://modern.ircdocs.horse/#errcannotsendtochan-404) (404)
+  - ERR_TOOMANYTARGETS (407)
+  - [ERR_NORECIPIENT](https://modern.ircdocs.horse/#errnorecipient-411) (411)
+  - [ERR_NOTEXTTOSEND](https://modern.ircdocs.horse/#errnotexttosend-412) (412)
+  - ERR_NOTOPLEVEL (413)
+  - ERR_WILDTOPLEVEL (414)
+  - [RPL_AWAY](https://modern.ircdocs.horse/#rplaway-301) (301)
 
 # 운영자 전용 명령
 ### KICK
