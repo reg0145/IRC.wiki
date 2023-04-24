@@ -29,7 +29,7 @@ NICK <nickname> // 사용할 닉네임을 설정합니다.
 
 응답 메시지 :
 - `001 mynickname :Welcome to the IRC network mynickname!user@host`
-- `433 * newnickname :Nickname is already in use.`
+- `433 newnickname :Nickname is already in use.`
 
 # 사용자 이름 설정
 # 채널 참여 및 나가기
