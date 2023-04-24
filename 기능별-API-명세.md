@@ -28,8 +28,8 @@ NICK <nickname> // 사용할 닉네임을 설정합니다.
 - `436`: 닉네임이 이미 사용 중이거나, 사용할 수 없는 닉네임임을 나타냅니다.
 
 응답 메시지 :
-- `001 mynickname :Welcome to the IRC network mynickname!user@host`
-- `433 newnickname :Nickname is already in use.`
+- `001 <nickname> :Welcome to the IRC network mynickname!user@host`
+- `433 <nickname> :Nickname is already in use.`
 
 # 사용자 이름 설정
 # 채널 참여 및 나가기
