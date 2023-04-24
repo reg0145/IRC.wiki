@@ -2,16 +2,19 @@
 
 - `NICK <nickname>`: 사용할 닉네임을 설정합니다.
   예시:
+
   ```
   NICK mynickname
   ```
 - `USER <username> <hostname> <servername> :<realname>`: 사용자 정보를 설정합니다.
   예시:
+
   ```
   USER myusername myhostname myservername :myrealname
   ```
 - `PRIVMSG NickServ :IDENTIFY <password>`: NickServ에게 사용자를 인증합니다.
   예시:
+
   ```
   PRIVMSG NickServ :IDENTIFY mypassword
   ```
@@ -19,11 +22,13 @@
 
 - `NICK <nickname>`: 사용할 닉네임을 설정합니다.
   예시:
+
   ```
   NICK mynickname
   ```
 - `USER <username> <hostname> <servername> :<realname>`: 사용자 정보를 설정합니다.
   예시:
+
   ```
   USER myusername myhostname myservername :myrealname
   ```
@@ -31,6 +36,7 @@
 ### 채널 참여
 - `JOIN <channel>`: 지정한 채널에 참여합니다.
   예시:
+
   ```
   JOIN #mychannel
   ```
@@ -38,6 +44,7 @@
 ### 개인 메시지 보내기 및 받기
 - `PRIVMSG <nickname/channel> :<message>`: 지정한 대상에게 개인 메시지를 보냅니다.
   예시:
+
   ```
   PRIVMSG myfriend :Hello! How are you?
   ```
@@ -46,11 +53,13 @@
 ### 운영자 전용 명령
 - `MODE <channel> <mode>`: 채널 모드를 설정합니다. 운영자 권한이 필요한 명령어입니다.
   예시:
+
   ```
   MODE #mychannel +o myfriend
   ```
 - `KICK <channel> <nickname> <reason>`: 지정한 사용자를 채널에서 추방합니다. 운영자 권한이 필요한 명령어입니다.
   예시:
+
   ```
   KICK #mychannel myfriend Spamming
   ```
