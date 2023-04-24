@@ -46,15 +46,15 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 
 응답 코드:
 
-- ERR_NEEDMOREPARAMS (461)
+- ERR_NEEDMOREPARAMS (461) : 충분한 매개변수를 제공하지 않았음을 알리기 위해 사용자에게 전송됩니다.
 - ERR_BANNEDFROMCHAN (474)
 - ERR_INVITEONLYCHAN (473)
 - ERR_BADCHANNELKEY (475)
 - ERR_CHANNELISFULL (471)
 - ERR_BADCHANMASK (471)
-- ERR_NOSUCHCHANNEL (403)
-- ERR_TOOMANYCHANNELS (405)
-- RPL_TOPIC (332)
+- ERR_NOSUCHCHANNEL (403) : 주어진 채널 이름이 유효하지 않음을 나타냅니다.
+- ERR_TOOMANYCHANNELS (405) : 허용된 최대 수의 채널에 가입한 사용자가 다른 채널에 가입하려고 할 때 사용자에게 전송됩니다.
+- RPL_TOPIC (332) : 채널 주제를 결정하기 위해 TOPIC 메시지를 보낼 때 두 가지 응답 중 하나를 보냅니다. 주제가 설정되면 RPL_TOPIC이, 아니라면 RPL_NOTOPIC로 다시 전송됩니다.
 
 # 메시지 보내기 및 받기
 ```
