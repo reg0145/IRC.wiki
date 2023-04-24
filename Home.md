@@ -11,3 +11,4 @@
 # Docs
 
 # Flow Chart
+[Figma ft_irc](https://www.figma.com/file/n0x47nCjIx6xcC3hMQxVm9/ft_irc?node-id=0%3A1&t=OVOhRubT3kGCKYxO-1)
