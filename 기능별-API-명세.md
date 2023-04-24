@@ -217,7 +217,7 @@ ex) invite user123 #example
 
 응답 메시지:
 
-- `341 <nickname> <your_nick> :has been invited to <channel>` : 초대 성공했을 경우, 초대한 사용자, 초대된 사용자에게 둘에게 메시지를 보낸다.
+- `341 <nickname> <your_nick>` : 초대 성공시, 송수신자 둘에게 메시지를 보낸다.
 
 ## 참고
 [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1459)
