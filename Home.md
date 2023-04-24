@@ -9,6 +9,7 @@
 |김지윤 🦊|[@jiyokim](https://github.com/kjy00)|
 
 # Docs
+[기능별 API 명세](https://github.com/reg0145/irc/wiki/기능별-API-명세)
 
 # Flow Chart
 [Figma ft_irc](https://www.figma.com/file/n0x47nCjIx6xcC3hMQxVm9/ft_irc?node-id=0%3A1&t=OVOhRubT3kGCKYxO-1)
