@@ -52,3 +52,7 @@ NICK <nickname> // 사용할 닉네임을 설정합니다.
 ### 개인 메시지 보내기 및 받기
 
 ### 운영자 전용 명령
+
+## 참고
+[rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1459)
+[IRC Numeric Replies](https://gist.github.com/proxypoke/2264878)
