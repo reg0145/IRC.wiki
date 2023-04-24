@@ -151,6 +151,31 @@ ex) MODE #mychannel +b user123
 - `324 nickname #mychannel +b user123` : 사용자 차단 성공
 - `472 your_nick #mychannel` : 사용자 차단 실패
 
+<br>
+
+### ****TOPIC****
+
+클라이언트 메시지:
+
+```bash
+TOPIC #mychannel :This is a new topic
+
+ex) TOPIC
+```
+
+- `<channel>`: 토픽을 변경하려는 채널 이름입니다.
+- `[<topic>]`: 선택적 매개변수로, 설정하려는 새로운 토픽입니다. 이 매개변수가 제공되지 않으면 채널의 현재 토픽을 가져옵니다.
+
+응답 코드:
+
+- `332` ****: 토픽 변경에 성공했을 경우
+- `482` : 토픽 변경에 실패했을 경우, 운영자가 아닐 경우
+
+응답 메시지
+
+- `332 your_nick #mychannel :Welcome to my channel!`  : 토픽 변경 성공 (“Welcome to my cannel!”)
+- `482 mynickname #mychannel :You're not channel operator` : 토픽 변경 실패 (운영자가 아닐 경우)
+
 
 ## 참고
 [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1459)
