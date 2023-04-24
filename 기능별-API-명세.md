@@ -81,8 +81,9 @@ Parameters: <receiver>{,<receiver>} <text to be sent>
 ```
 - 메시지 예제
 ```
+<Command Example>
 PRIVMSG Angel :yes I'm receiving it !
-; Command to send a message to Angel.
+; Angel에게 메시지 보내기
 
 PRIVMSG %#bunny :Hi! I have a problem!
 ; Command to send a message to halfops and chanops on #bunny.
@@ -91,28 +92,32 @@ PRIVMSG @%#bunny :Hi! I have a problem!
 ; Command to send a message to halfops and chanops on #bunny. This command is
 functionally identical to the above command.
 
+<Message Example>
 :Angel PRIVMSG Wiz :Hello are you receiving this message ?
 ; Message from Angel to Wiz.
 
-PRIVMSG jto@tolsun.oulu.fi :Hello !
-; Message to a client on server
-
-PRIVMSG $*.fi :Server tolsun.oulu.fi rebooting.
-; Message to everyone on a server which has a name matching *.fi.
-
-PRIVMSG #*.edu :NSFNet is undergoing work, expect interruptions
-; Message to all users who come from a host which has a name matching *.edu.
+:dan!~h@localhost PRIVMSG #coolpeople :Hi everyone!
+; Message from dan to the channel #coolpeople
 ```
 - 응답코드
-  - [ERR_NOSUCHNICK](https://modern.ircdocs.horse/#errnosuchnick-401) (401)
-  - [ERR_NOSUCHSERVER](https://modern.ircdocs.horse/#errnosuchserver-402) (402)
-  - [ERR_CANNOTSENDTOCHAN](https://modern.ircdocs.horse/#errcannotsendtochan-404) (404)
-  - ERR_TOOMANYTARGETS (407)
-  - [ERR_NORECIPIENT](https://modern.ircdocs.horse/#errnorecipient-411) (411)
-  - [ERR_NOTEXTTOSEND](https://modern.ircdocs.horse/#errnotexttosend-412) (412)
-  - ERR_NOTOPLEVEL (413)
-  - ERR_WILDTOPLEVEL (414)
-  - [RPL_AWAY](https://modern.ircdocs.horse/#rplaway-301) (301)
+  - ERR_NOSUCHNICK
+    - `401 <nickname> :No such nick/channel`
+  - ERR_NOSUCHSERVER
+    - `402 <server name> :No such server`
+  - ERR_CANNOTSENDTOCHAN
+    - `404 <channel name> :Cannot send to channel`
+  - ERR_TOOMANYTARGETS 
+    - `407 <target> :Duplicate recipients. No message delivered`
+  - ERR_NORECIPIENT 
+    - `411 :No recipient given (<command>)`
+  - ERR_NOTEXTTOSEND
+    - `412 :No text to send`
+  - ERR_NOTOPLEVEL
+    - `413 <mask> :No toplevel domain specified`
+  - ERR_WILDTOPLEVEL
+    - `414 <mask> :Wildcard in toplevel domain`
+  - RPL_AWAY
+    - `301 <client> <nick> :<message>`
 
 # 운영자 전용 명령
 ```
