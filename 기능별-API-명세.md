@@ -163,7 +163,7 @@ TOPIC [channel] [<topic>]
 ex) TOPIC #mychannel :Welcome to my channel!
 ```
 
-- `<channel>`: 토픽을 변경하려는 채널 이름입니다.
+- `<channel>`: 토픽을 변경하려는 채널 이름
 - `[<topic>]`: 선택적 매개변수로, 설정하려는 새로운 토픽입니다. 이 매개변수가 제공되지 않으면 채널의 현재 토픽을 가져옵니다.
 
 응답 코드:
