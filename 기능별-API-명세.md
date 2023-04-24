@@ -64,15 +64,15 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 
 응답메시지:
 
-- `461` : `"<command> :Not enough parameters"`
-- `473` : `"<channel> :Cannot join channel (+i)"`
-- `474` : `"<channel> :Cannot join channel (+b)"`
-- `475` : `"<channel> :Cannot join channel (+k)"`
-- `471` : `"<channel> :Cannot join channel (+l)"`
-- `403` : `"<channel name> :No such channel"`
-- `405` : `"<channel name> :You have joined too many channels"`
-- `332` : `"<channel> :<topic>"`
-- `331` : `"<channel> :No topic is set"`
+- `461 <command> :Not enough parameters"`
+- `473 <channel> :Cannot join channel (+i)"`
+- `474 <channel> :Cannot join channel (+b)"`
+- `475 <channel> :Cannot join channel (+k)"`
+- `471 <channel> :Cannot join channel (+l)"`
+- `403 <channel> :No such channel"`
+- `405 <channel> :You have joined too many channels"`
+- `332 <channel> :<topic>"`
+- `331 <channel> :No topic is set"`
 
 # 메시지 보내기 및 받기
 ```
