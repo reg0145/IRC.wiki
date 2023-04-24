@@ -158,9 +158,9 @@ ex) MODE #mychannel +b user123
 클라이언트 메시지:
 
 ```bash
-TOPIC #mychannel :This is a new topic
+TOPIC [channel] [<topic>]
 
-ex) TOPIC
+ex) TOPIC #mychannel :Welcome to my channel!
 ```
 
 - `<channel>`: 토픽을 변경하려는 채널 이름입니다.
