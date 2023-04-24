@@ -52,7 +52,40 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - 405 : ERR_TOOMANYCHANNELS
 - 332 : RPL_TOPIC
 
-# 개인 메시지 보내기 및 받기
+# 메시지 보내기 및 받기
+```
+Command: PRIVMSG
+Parameters: <receiver>{,<receiver>} <text to be sent>
+```
+- 메시지 보내기 예제
+```
+PRIVMSG Angel :yes I'm receiving it !
+; Command to send a message to Angel.
+
+PRIVMSG %#bunny :Hi! I have a problem!
+; Command to send a message to halfops and chanops on #bunny.
+
+PRIVMSG @%#bunny :Hi! I have a problem!
+; Command to send a message to halfops and chanops on #bunny. This command is
+functionally identical to the above command.
+```
+- 메시지 예제
+```
+:Angel PRIVMSG Wiz :Hello are you receiving this message ?
+; Message from Angel to Wiz.
+
+PRIVMSG Angel :yes I'm receiving it !receiving it !'u>(768u+1n) .br 
+; Message to Angel.
+
+PRIVMSG jto@tolsun.oulu.fi :Hello !
+; Message to a client on server
+
+PRIVMSG $*.fi :Server tolsun.oulu.fi rebooting.
+; Message to everyone on a server which has a name matching *.fi.
+
+PRIVMSG #*.edu :NSFNet is undergoing work, expect interruptions
+; Message to all users who come from a host which has a name matching *.edu.
+```
 
 # 운영자 전용 명령
 ### KICK
