@@ -193,6 +193,31 @@ ex) TOPIC #mychannel :Welcome to my channel!
 - `332 your_nick #mychannel :Welcome to my channel!`  : 토픽 변경 성공 (“Welcome to my cannel!”)
 - `482 your_nick #mychannel :You're not channel operator` : 토픽 변경 실패 (운영자가 아닐 경우)
 
+<br>
+
+### invite
+
+클라이언트 메시지:
+
+```bash
+INVITE <nickname> <channel>
+
+ex) invite user123 #example
+```
+
+- `<nickname>`: 초대하고자 하는 닉네임
+- `<channel>`: 초대하고자 하는 채널
+
+응답 코드:
+
+- `341` : 사용자를 성공적으로 채널에 초대한 경우
+- `401` : 사용자가 존재하지 않을 경우
+- `403` : 존재하지 않는 채널을 지정하여 초대를 시도한 경우
+- `482` : 채널 운영자나 채널 오퍼레이터가 아닌 사용자가 초대 메시지를 보내려고 시도한 경우
+
+응답 메시지:
+
+- `341 <nickname> <your_nick> :has been invited to <channel>` : 초대 성공했을 경우, 초대한 사용자, 초대된 사용자에게 둘에게 메시지를 보낸다.
 
 ## 참고
 [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1459)
