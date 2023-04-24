@@ -97,6 +97,10 @@ PRIVMSG #*.edu :NSFNet is undergoing work, expect interruptions
   - [RPL_AWAY](https://modern.ircdocs.horse/#rplaway-301) (301)
 
 # 운영자 전용 명령
+```
+채널 운영자는 채널을 처음 생성한 사람으로 지정됩니다.
+```
+
 ### KICK
 
 클라이언트 메시지:
