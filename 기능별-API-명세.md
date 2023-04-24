@@ -28,7 +28,11 @@ NICK <nickname> // 사용할 닉네임을 설정합니다.
 
 # 사용자 이름 설정
 # 채널 참여 및 나가기
-클라이언트 메시지:
+```
+Command: JOIN
+Parameters: <channel>{,<channel>} [<key>{,<key>}]
+```
+클라이언트 입력 예시:
 
 ```
 JOIN #<channel>       // #channel에 참여
@@ -42,15 +46,15 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 
 응답 코드:
 
-- 461 : ERR_NEEDMOREPARAMS
-- 474 : ERR_BANNEDFROMCHAN
-- 473 : ERR_INVITEONLYCHAN
-- 475 : ERR_BADCHANNELKEY
-- 471 : ERR_CHANNELISFULL
-- 476 : ERR_BADCHANMASK
-- 403 : ERR_NOSUCHCHANNEL
-- 405 : ERR_TOOMANYCHANNELS
-- 332 : RPL_TOPIC
+- ERR_NEEDMOREPARAMS (461)
+- ERR_BANNEDFROMCHAN (474)
+- ERR_INVITEONLYCHAN (473)
+- ERR_BADCHANNELKEY (475)
+- ERR_CHANNELISFULL (471)
+- ERR_BADCHANMASK (471)
+- ERR_NOSUCHCHANNEL (403)
+- ERR_TOOMANYCHANNELS (405)
+- RPL_TOPIC (332)
 
 # 메시지 보내기 및 받기
 ```
