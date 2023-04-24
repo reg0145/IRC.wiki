@@ -55,6 +55,54 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 # 개인 메시지 보내기 및 받기
 
 # 운영자 전용 명령
+### KICK
+
+클라이언트 메시지:
+
+```cpp
+KICK <channel> <user> [<comment>]
+
+ex) KICK #mychannel myuser
+```
+
+- `<channel>`: 강제 퇴장시킬 채널의 이름
+- `<user>`: 강제 퇴장시킬 사용자의 닉네임
+- `<comment>`: 선택적으로 추가할 강제 퇴장 이유
+
+응답 코드:
+
+- `404`: 사용자가 강제 퇴장시키려는 채널에 참여하지 않은 경우
+- `441`: 사용자가 강제 퇴장시키려는 사용자가 채널에 없는 경우
+- `482`: 사용자가 강제 퇴장시키려는 사용자가 채널 운영자 권한을 가지고 있지 않은 경우
+
+응답 메시지 : 
+
+- `404 your_nick #channel` : 강제 퇴장시키려는 채널에 참여하지 않은 경우
+- `441 your_nick #channel` : 강제 퇴장시키려는 사용자가 채널에 없는 경우
+- `482 your_nick #channel` : 사용자가 강제 퇴장시키려는 사용자가 채널 운영자 권한을 가지고 있지 않은 경우
+- `KICK #channel kicked_user` : 강제 퇴장 성공시, 모든 채널 사람들에게 전송
+
+<br> 
+
+### BAN
+
+클라이언트 메시지:
+
+```cpp
+MODE #channel +b mask
+
+ex) MODE #mychannel +b user123
+```
+
+응답코드:
+
+- `324`: 사용자 차단에 성공했을 경우
+- `472`: 사용자 차단에 실패했을 경우
+
+응답 메시지
+
+- `324 nickname #mychannel +b user123` : 사용자 차단 성공
+- `472 your_nick #mychannel` : 사용자 차단 실패
 
 # Response
 ```
