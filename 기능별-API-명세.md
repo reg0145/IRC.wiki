@@ -65,10 +65,10 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 응답메시지:
 
 - `461 <command> :Not enough parameters`
-- `473 <channel> :Cannot join channel (+i)`
-- `474 <channel> :Cannot join channel (+b)`
-- `475 <channel> :Cannot join channel (+k)`
-- `471 <channel> :Cannot join channel (+l)`
+- `473 <channel> :Cannot join channel! Only invited users can join`
+- `474 <channel> :Cannot join channel! You are a blocked`
+- `475 <channel> :Cannot join channel! A valid key is required`
+- `471 <channel> :Cannot join channel! Channel is full`
 - `403 <channel> :No such channel`
 - `405 <channel> :You have joined too many channels`
 - `332 <channel> :<topic>`
