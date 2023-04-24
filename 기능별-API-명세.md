@@ -135,15 +135,15 @@ ex) KICK #mychannel myuser
 
 응답 코드:
 
-- `404`: 사용자가 강제 퇴장시키려는 채널에 참여하지 않은 경우
-- `441`: 사용자가 강제 퇴장시키려는 사용자가 채널에 없는 경우
+- `404`: `ERR_CANNOTSENDTOCHAN` 사용자가 강제 퇴장시키려는 채널에 참여하지 않은 경우
+- `441`: `ERR_USERNOTINCHANNEL` 사용자가 강제 퇴장시키려는 사용자가 채널에 없는 경우
 - `482`: 사용자가 강제 퇴장시키려는 사용자가 채널 운영자 권한을 가지고 있지 않은 경우
 
 응답 메시지 : 
 
-- `404 your_nick #channel` : 강제 퇴장시키려는 채널에 참여하지 않은 경우
-- `441 your_nick #channel` : 강제 퇴장시키려는 사용자가 채널에 없는 경우
-- `482 your_nick #channel` : 사용자가 강제 퇴장시키려는 사용자가 채널 운영자 권한을 가지고 있지 않은 경우
+- `404 <channel name> :Cannot send to channel`
+- `441 <nick> <channel> :They aren't on that channel`
+- `482 <channel> :You're not channel operator`
 - `KICK #channel kicked_user` : 강제 퇴장 성공시, 모든 채널 사람들에게 전송
 
 <br> 
