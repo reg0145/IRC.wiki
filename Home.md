@@ -1,4 +1,4 @@
-Welcome to the irc wiki!
+🧚‍♂️ Welcome to the irc wiki! 🧚‍♂️
 
 # Team
 |이름|github|
