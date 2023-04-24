@@ -160,13 +160,11 @@ ex) MODE #mychannel +b user123
 
 응답코드:
 
-- `324`: 사용자 차단에 성공했을 경우
-- `472`: 사용자 차단에 실패했을 경우
+- `KICK <channel> <user>`
 
 응답 메시지
 
-- `324 your_nick #mychannel +b user123` : 사용자 차단 성공
-- `472 your_nick #mychannel` : 사용자 차단 실패
+- `KICK <channel> <user> : You are banned!` : 사용자 차단 성공
 
 <br>
 
