@@ -61,7 +61,7 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 Command: PRIVMSG
 Parameters: <receiver>{,<receiver>} <text to be sent>
 ```
-- 메시지 보내기 예제
+- 메시지 예제
 ```
 PRIVMSG Angel :yes I'm receiving it !
 ; Command to send a message to Angel.
@@ -72,14 +72,9 @@ PRIVMSG %#bunny :Hi! I have a problem!
 PRIVMSG @%#bunny :Hi! I have a problem!
 ; Command to send a message to halfops and chanops on #bunny. This command is
 functionally identical to the above command.
-```
-- 메시지 예제
-```
+
 :Angel PRIVMSG Wiz :Hello are you receiving this message ?
 ; Message from Angel to Wiz.
-
-PRIVMSG Angel :yes I'm receiving it !receiving it !'u>(768u+1n) .br 
-; Message to Angel.
 
 PRIVMSG jto@tolsun.oulu.fi :Hello !
 ; Message to a client on server
