@@ -143,7 +143,7 @@ ex) MODE #mychannel +b user123
 
 응답 메시지
 
-- `324 nickname #mychannel +b user123` : 사용자 차단 성공
+- `324 your_nick #mychannel +b user123` : 사용자 차단 성공
 - `472 your_nick #mychannel` : 사용자 차단 실패
 
 <br>
@@ -169,7 +169,7 @@ ex) TOPIC #mychannel :Welcome to my channel!
 응답 메시지
 
 - `332 your_nick #mychannel :Welcome to my channel!`  : 토픽 변경 성공 (“Welcome to my cannel!”)
-- `482 mynickname #mychannel :You're not channel operator` : 토픽 변경 실패 (운영자가 아닐 경우)
+- `482 your_nick #mychannel :You're not channel operator` : 토픽 변경 실패 (운영자가 아닐 경우)
 
 
 ## 참고
