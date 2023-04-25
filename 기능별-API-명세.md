@@ -163,7 +163,7 @@ ex) MODE #channel +b ban_user
 ```
 
 응답코드:
-- `KICK <channel> <user>` : kick과 동일하다.
+- `KICK <channel> <user>` : ban 성공시, kick과 응답 메시지가 동일하다.
 - `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지
