@@ -22,16 +22,34 @@ NICK <nickname> // 사용할 닉네임을 설정합니다.
 
 응답 코드:
 - `001`: 연결이 성공적으로 이루어졌음을 나타냅니다.
-- `431`: 사용자 이름이 설정되지 않았음을 나타냅니다.
-- `432`: 닉네임이 너무 길거나 형식이 잘못되었음을 나타냅니다.
-- `433`: 닉네임이 이미 사용 중이거나 잘못된 형식으로 설정되었음을 나타냅니다.
-- `436`: 닉네임이 이미 사용 중이거나, 사용할 수 없는 닉네임임을 나타냅니다.
+- `431`: `ERR_NONICKNAMEGIVEN `닉네임 매개변수가 없을 경우
+- `432`: `ERR_ERRONEUSNICKNAME` 닉네임이 너무 길거나 형식이 잘못되었을 경우
+- `433`: `ERR_NICKNAMEINUSE` 닉네임이 이미 사용 중일 경우
+- `436`: `ERR_NICKCOLLISION` 다른 서버에 닉네임이 이미 사용 중일 경우
 
 응답 메시지 :
 - `001 <nickname> :Welcome to the IRC network mynickname!user@host`
+- `431 :No nickname given`
 - `433 <nickname> :Nickname is already in use.`
+- `436 "<nick> :Nickname collision KILL`
 
-# 사용자 이름 설정
+# 사용자 이름 설정(사용자 등록)
+클라이언트 메시지:
+```
+USER <username> <hostname> <servername> :<realname>
+ex) USER guest tolmoon tolsun :Ronnie Reagan 
+```
+
+응답 코드:
+- `001` : 
+- `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
+- `462` : `ERR_ALREADYREGISTRED` 이미 등록된 사용자
+
+응답 메시지 :
+- `001 <nickname> :Welcome to the IRC network mynickname!user@host`
+- `461 <command> :Not enough parameters`
+- `462 :You may not reregister"
+
 # 채널 참여 및 나가기
 ```
 Command: JOIN
