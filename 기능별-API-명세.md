@@ -179,11 +179,11 @@ ex) MODE #channel +b ban_user
 ```bash
 TOPIC [channel] [<topic>]
 
-ex) TOPIC #mychannel :Welcome to my channel!
+ex) TOPIC #channel :Welcome to my channel!
 ```
 
 - `<channel>`: 토픽을 변경하려는 채널 이름
-- `[<topic>]`: 선택적 매개변수로, 설정하려는 새로운 토픽입니다. 이 매개변수가 제공되지 않으면 채널의 현재 토픽을 가져옵니다.
+- `[<topic>]`: 변경하려는 토픽, 파라미터가 없을 경우 현재 토픽을 반환
 
 응답 코드:
 - `332` : `RPL_TOPIC` 토픽 변경에 성공했을 경우
