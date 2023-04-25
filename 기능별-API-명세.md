@@ -165,15 +165,20 @@ ex) KICK #channel kicked_user
 
 응답 코드:
 - `KICK <channel> <user>` : 강제 퇴장 성공시
-- `404` : `ERR_CANNOTSENDTOCHAN` 명령 사용자가 채널에 참여하지 않은 경우
+- `403` : `ERR_NOSUCHCHANNEL` 주어진 채널 이름이 유효하지 않을 때
 - `441` : `ERR_USERNOTINCHANNEL` 강퇴 대상자가 채널에 없는 경우
+- `442` : `ERR_NOTONCHANNEL` 명령 사용자가 채널에 참여하지 않은 경우
 - `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
+- `476` : `ERR_BADCHANMASK` 
 - `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지 : 
 - `KICK <channel> <kicked_user>` : 강제 퇴장 성공시, 모든 채널 사람들에게 전송
-- `404 <channel name> :Cannot send to channel`
+- `403 <channel name> :No such channel`
 - `441 <nick> <channel> :They aren't on that channel`
+- `442 <channel> :You're not on that channel`
+- `461 <command> :Not enough parameters`
+- `476 : ?`
 - `482 <channel> :You're not channel operator`
 
 
@@ -191,11 +196,14 @@ ex) MODE #channel +b ban_user
 
 응답코드:
 - `KICK <channel> <user>` : ban 성공시, kick과 응답 메시지가 동일하다.
+- `403` : `ERR_NOSUCHCHANNEL ` 채널이 존재하지 않을 경우
+- `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
 - `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지
 - `KICK <channel> <kicked_user> : You are banned!`
-- `482 <channel> : You're not channel operator`
+- `461 <command> :Not enough parameters`
+- `482 <channel> :You're not channel operator`
 
 <br>
 
@@ -213,12 +221,16 @@ ex) TOPIC #channel :Welcome to my channel!
 - `[<topic>]`: 변경하려는 토픽, 파라미터가 없을 경우 현재 토픽을 반환
 
 응답 코드:
+- `331` : RPL_NOTOPIC : 채널 주제가 없을 경우
 - `332` : `RPL_TOPIC` 토픽 변경에 성공했을 경우
+- `442` : `ERR_NOTONCHANNEL` 명령 사용자가 채널에 참여하지 않은 경우
+- `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
 - `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지
-- `332 <channel> : <topic>`
-- `482 <channel> : You're not channel operator`
+- `<channel> :No topic is set`
+- `332 <channel> :<topic>`
+- `482 <channel> :You're not channel operator`
 
 <br>
 
