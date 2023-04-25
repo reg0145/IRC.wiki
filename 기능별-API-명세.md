@@ -202,7 +202,7 @@ ex) TOPIC #channel :Welcome to my channel!
 ```bash
 INVITE <nickname> <channel>
 
-ex) invite user123 #example
+ex) invite invited_user #channel
 ```
 
 - `<nickname>`: 초대하고자 하는 닉네임
