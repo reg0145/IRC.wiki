@@ -129,9 +129,9 @@ functionally identical to the above command.
 클라이언트 메시지:
 
 ```cpp
-KICK <channel> <user> [<comment>]
+KICK <channel> <kicked_user> [<comment>]
 
-ex) KICK #mychannel myuser
+ex) KICK #channel kicked_user
 ```
 
 - `<channel>`: 강제 퇴장시킬 채널의 이름
@@ -139,17 +139,16 @@ ex) KICK #mychannel myuser
 - `<comment>`: 선택적으로 추가할 강제 퇴장 이유
 
 응답 코드:
-
-- `404`: `ERR_CANNOTSENDTOCHAN` 사용자가 강제 퇴장시키려는 채널에 참여하지 않은 경우
-- `441`: `ERR_USERNOTINCHANNEL` 사용자가 강제 퇴장시키려는 사용자가 채널에 없는 경우
-- `482`: 사용자가 강제 퇴장시키려는 사용자가 채널 운영자 권한을 가지고 있지 않은 경우
+- `KICK <channel> <user>` : 강제 퇴장 성공시
+- `404`: `ERR_CANNOTSENDTOCHAN` 명령 사용자가 채널에 참여하지 않은 경우
+- `441`: `ERR_USERNOTINCHANNEL` 강퇴 대상자가 채널에 없는 경우
+- `482`: `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지 : 
-
 - `404 <channel name> :Cannot send to channel`
 - `441 <nick> <channel> :They aren't on that channel`
 - `482 <channel> :You're not channel operator`
-- `KICK #channel kicked_user` : 강제 퇴장 성공시, 모든 채널 사람들에게 전송
+- `KICK <channel> <kicked_user>` : 강제 퇴장 성공시, 모든 채널 사람들에게 전송
 
 <br> 
 
@@ -158,18 +157,18 @@ ex) KICK #mychannel myuser
 클라이언트 메시지:
 
 ```cpp
-MODE #channel +b mask
+MODE <channel> +b <mask>
 
-ex) MODE #mychannel +b user123
+ex) MODE #channel +b ban_user
 ```
 
 응답코드:
-
-- `KICK <channel> <user>`
+- `KICK <channel> <user>` : kick과 동일하다.
+- `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지
-
-- `KICK <channel> <user> : You are banned!` : 사용자 차단 성공
+- `KICK <channel> <kicked_user> : You are banned!`
+- `482 <channel> : You're not channel operator`
 
 <br>
 
@@ -187,14 +186,12 @@ ex) TOPIC #mychannel :Welcome to my channel!
 - `[<topic>]`: 선택적 매개변수로, 설정하려는 새로운 토픽입니다. 이 매개변수가 제공되지 않으면 채널의 현재 토픽을 가져옵니다.
 
 응답 코드:
-
-- `332` : 토픽 변경에 성공했을 경우
-- `482` : 토픽 변경에 실패했을 경우, 운영자가 아닐 경우
+- `332` : `RPL_TOPIC` 토픽 변경에 성공했을 경우
+- `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지
-
-- `332 your_nick #mychannel :Welcome to my channel!`  : 토픽 변경 성공 (“Welcome to my cannel!”)
-- `482 your_nick #mychannel :You're not channel operator` : 토픽 변경 실패 (운영자가 아닐 경우)
+- `332 <channel> : <topic>`
+- `482 <channel> : You're not channel operator`
 
 <br>
 
@@ -212,15 +209,16 @@ ex) invite user123 #example
 - `<channel>`: 초대하고자 하는 채널
 
 응답 코드:
-
-- `341` : 사용자를 성공적으로 채널에 초대한 경우
-- `401` : 사용자가 존재하지 않을 경우
-- `403` : 존재하지 않는 채널을 지정하여 초대를 시도한 경우
-- `482` : 채널 운영자나 채널 오퍼레이터가 아닌 사용자가 초대 메시지를 보내려고 시도한 경우
+- `341` : `RPL_INVITING` 사용자를 성공적으로 채널에 초대한 경우
+- `401` : `ERR_NOSUCHNICK ` 사용자가 존재하지 않을 경우
+- `403` : `ERR_NOSUCHCHANNEL ` 채널이 존재하지 않을 경우
+- `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닌 경우
 
 응답 메시지:
-
-- `341 <nickname> <your_nick>` : 초대 성공시, 송수신자 둘에게 메시지를 보낸다.
+- `341 <channel> <nickname>`
+- `401 <nickname> :No such nick/channel`
+- `403 <channel name> :No such channel`
+- `482 <channel> :You're not channel operator`
 
 ## 참고
 [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1459)
