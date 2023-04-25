@@ -195,7 +195,7 @@ ex) TOPIC #channel :Welcome to my channel!
 
 <br>
 
-### invite
+### INVITE
 
 클라이언트 메시지:
 
