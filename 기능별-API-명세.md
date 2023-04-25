@@ -221,15 +221,17 @@ ex) TOPIC #channel :Welcome to my channel!
 - `[<topic>]`: 변경하려는 토픽, 파라미터가 없을 경우 현재 토픽을 반환
 
 응답 코드:
-- `331` : RPL_NOTOPIC : 채널 주제가 없을 경우
+- `331` : `RPL_NOTOPIC` 채널 주제가 없을 경우
 - `332` : `RPL_TOPIC` 토픽 변경에 성공했을 경우
 - `442` : `ERR_NOTONCHANNEL` 명령 사용자가 채널에 참여하지 않은 경우
 - `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
 - `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닐 경우
 
 응답 메시지
-- `<channel> :No topic is set`
+- `331 <channel> :No topic is set`
 - `332 <channel> :<topic>`
+- `442 <channel> :You're not on that channel`
+- `461 <command> :Not enough parameters`
 - `482 <channel> :You're not channel operator`
 
 <br>
