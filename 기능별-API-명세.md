@@ -36,6 +36,11 @@ NICK <nickname> // 사용할 닉네임을 설정합니다.
 ```
 Command: JOIN
 Parameters: <channel>{,<channel>} [<key>{,<key>}]
+
+특정 채널 청취를 시작합니다. 
+채널 가입 가능 여부는 *클라이언트가 연결된 서버에서만* 확인합니다. 
+사용자가 채널에 가입하면, 채널에 영향을 미치는 모든 명령에 대한 알림을 수신합니다. (MODE, KICK, PART, QUIT, PRIVMSG/NOTICE)
+JOIN 명령어는 *모든 서버에 broadcast 되어야* 합니다.
 ```
 클라이언트 입력 예시:
 
@@ -59,20 +64,22 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `476` ERR_BADCHANMASK : 지정된 마스크 채널이 잘못되었을 때
 - `403` ERR_NOSUCHCHANNEL : 주어진 채널 이름이 유효하지 않을 때
 - `405` ERR_TOOMANYCHANNELS : 허용된 최대 수의 채널에 가입한 사용자가 다른 채널에 가입하려고 할 때
-- `332` RPL_TOPIC : 채널 주제를 결정하기 위해 TOPIC 메시지를 보낼 때 두 가지 응답 중 하나를 보냅니다. 주제가 설정되면 RPL_TOPIC이, 아니라면 RPL_NOTOPIC로 다시 전송됩니다.
-- `331` RPL_NOTOPIC
+- `332` RPL_TOPIC : 채널 참여 성공시, 채널 주제가 있을 경우
+- `331` RPL_NOTOPIC : 채널 참여 성공시, 채널 주제가 없을 경우
+- `353` RPL_NAMREPLY : 채널 참여 성공시, 채널에 있는 사용자 목록(본인 포함)
 
 응답메시지:
 
 - `461 <command> :Not enough parameters`
-- `473 <channel> :Cannot join channel! Only invited users can join`
-- `474 <channel> :Cannot join channel! You are a blocked`
-- `475 <channel> :Cannot join channel! A valid key is required`
-- `471 <channel> :Cannot join channel! Channel is full`
+- `473 <channel> :Cannot join channel (+i)`
+- `474 <channel> :Cannot join channel (+b)`
+- `475 <channel> :Cannot join channel (+k)`
+- `471 <channel> :Cannot join channel (+l)`
 - `403 <channel> :No such channel`
 - `405 <channel> :You have joined too many channels`
 - `332 <channel> :<topic>`
 - `331 <channel> :No topic is set`
+- `353 <channel> :[[@|+]<nick> [[@|+]<nick> [...]]]` : `@` 는 채널의 운영자, `+` 는 채널의 일반 사용자를 나타냅니다.
 
 # 메시지 보내기 및 받기
 ```
