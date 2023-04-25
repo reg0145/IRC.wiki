@@ -251,14 +251,20 @@ ex) invite invited_user #channel
 
 응답 코드:
 - `341` : `RPL_INVITING` 사용자를 성공적으로 채널에 초대한 경우
-- `401` : `ERR_NOSUCHNICK ` 사용자가 존재하지 않을 경우
-- `403` : `ERR_NOSUCHCHANNEL ` 채널이 존재하지 않을 경우
+- `401` : `ERR_NOSUCHNICK` 사용자가 존재하지 않을 경우
+- `403` : `ERR_NOSUCHCHANNEL` 채널이 존재하지 않을 경우
+- `442` : `ERR_NOTONCHANNEL` 명령 사용자가 채널에 참여하지 않은 경우
+- `443` : 'ERR_USERONCHANNEL' 초대하고자 하는 사용자가 이미 채널에 있을 경우
+- `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
 - `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닌 경우
 
 응답 메시지:
 - `341 <channel> <nickname>`
 - `401 <nickname> :No such nick/channel`
 - `403 <channel name> :No such channel`
+- `442 <channel> :You're not on that channel`
+- `443 <user> <channel> :is already on channel`
+- `<command> :Not enough parameters`
 - `482 <channel> :You're not channel operator`
 
 ## 참고
