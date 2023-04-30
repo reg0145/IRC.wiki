@@ -174,7 +174,7 @@ ex) KICK #channel kicked_user
 
 응답 메시지 : 
 - `KICK <channel> <kicked_user>` : 강제 퇴장 성공시, 모든 채널 사람들에게 전송
-- `403 <channel name> :No such channel`
+- `403 <channel> :No such channel`
 - `441 <nick> <channel> :They aren't on that channel`
 - `442 <channel> :You're not on that channel`
 - `461 <command> :Not enough parameters`
@@ -264,7 +264,7 @@ ex) invite invited_user #channel
 - `403 <channel name> :No such channel`
 - `442 <channel> :You're not on that channel`
 - `443 <user> <channel> :is already on channel`
-- `<command> :Not enough parameters`
+- `461 <command> :Not enough parameters`
 - `482 <channel> :You're not channel operator`
 
 ## 참고
