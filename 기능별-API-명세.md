@@ -99,7 +99,7 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `405 <channel> :You have joined too many channels`
 - `332 <channel> :<topic>`
 - `331 <channel> :No topic is set`
-- `353 <channel> :[[@|+]<nick> [[@|+]<nick> [...]]]` : `@` 는 채널의 운영자, `+` 는 채널의 일반 사용자를 나타냅니다.
+- `353 <channel> :[[@|+]<nick> [[@|+]<nick> [...]]]` : `@` 는 채널의 운영자, `+` 는 보이스 권한의 사용자를 나타냅니다.
 
 # 메시지 보내기 및 받기
 ```
