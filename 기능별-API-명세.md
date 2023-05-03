@@ -101,6 +101,31 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `331 <channel> :No topic is set`
 - `353 <channel> :[[@|+]<nick> [[@|+]<nick> [...]]]` : `@` 는 채널의 운영자, `+` 는 보이스 권한의 사용자를 나타냅니다.
 
+```
+Command: PART
+Parameters: <channel>{,<channel>}
+
+사용자가 보낸 채널의 활성 사용자 목록에서 제거되도록 합니다.
+```
+클라이언트 입력 예시:
+
+```
+PART #twilight_zone             // #twilight_zone 채널을 나감
+PART #oz-ops,&group5            // &group5, #oz-ops 채널을 나감
+```
+
+응답 코드:
+
+- `461` ERR_NEEDMOREPARAMS : 충분한 매개변수를 입력하지 않았을 때
+- `442` ERR_NOTONCHANNEL : 멤버가 아닌 채널에 나가려 할 때
+- `403` ERR_NOSUCHCHANNEL : 주어진 채널 이름이 유효하지 않을 때
+
+응답메시지:
+
+- `461 <command> :Not enough parameters`
+- `442 <channel> :You're not on that channel`
+- `403 <channel> :No such channel`
+
 # 메시지 보내기 및 받기
 ```
 Command: PRIVMSG
