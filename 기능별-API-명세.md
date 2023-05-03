@@ -172,6 +172,30 @@ functionally identical to the above command.
     - `414 <mask> :Wildcard in toplevel domain`
   - RPL_AWAY
     - `301 <client> <nick> :<message>`
+# 운영자 권한
+```
+네트워크에 운영 권한을 제공합니다.
+```
+클라이언트 메시지:
+
+```cpp     
+Command: OPER
+Parameters: <name> <password>
+
+ex) OPER admin admin
+```
+응답코드:
+- `461` : `ERR_NEEDMOREPARAMS` 필요한 매개인자 수가 아닌 경우 
+- `464` : `ERR_PASSWDMISMATCH` 비밀번호가 틀린 경우
+- `491` : `ERR_NOOPERHOST` 어드민 이름과 다른 경우 
+- `381` : `RPL_YOUROPER` OPER 명령어에 성공적으로 연결이 된 경우, 권한을 받습니다.
+
+응답 메시지:
+
+- `461 <client> <command> :Not enough parameters`
+- `464 <client> :Password incorrect`
+- `491 <client> :No O-lines for your host`
+- `381 <client> :You are now an IRC operator`
 
 # 운영자 전용 명령
 ```
