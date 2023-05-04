@@ -90,7 +90,6 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `353` RPL_NAMREPLY : 채널 참여 성공시, 채널에 있는 사용자 목록(본인 포함)
 
 응답메시지:
-- `:nick!nick@servername JOIN #channel`
 - `461 <command> :Not enough parameters`
 - `473 <channel> :Cannot join channel (+i)`
 - `474 <channel> :Cannot join channel (+b)`
@@ -98,6 +97,7 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `471 <channel> :Cannot join channel (+l)`
 - `403 <channel> :No such channel`
 - `405 <channel> :You have joined too many channels`
+- `:nick!nick@servername JOIN #channel`
 - `332 <channel> :<topic>`
 - `331 <channel> :No topic is set`
 - `353 <channel> :[[@|+]<nick> [[@|+]<nick> [...]]]` : `@` 는 채널의 운영자, `+` 는 보이스 권한의 사용자를 나타냅니다.
@@ -122,10 +122,10 @@ PART #oz-ops,&group5            // &group5, #oz-ops 채널을 나감
 - `403` ERR_NOSUCHCHANNEL : 주어진 채널 이름이 유효하지 않을 때
 
 응답메시지:
-- `:nick!nick@servername JOIN #channel: [reason]`
 - `461 <command> :Not enough parameters`
 - `442 <channel> :You're not on that channel`
 - `403 <channel> :No such channel`
+- `:nick!nick@servername JOIN #channel: [reason]`
 
 # 메시지 보내기 및 받기
 ```
