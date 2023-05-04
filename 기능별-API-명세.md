@@ -321,5 +321,7 @@ ex) invite invited_user #channel
 - `482 <channel> :You're not channel operator`
 
 ## 참고
-[rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1459)
+[rfc-editor](https://www.rfc-editor.org/rfc/rfc1459), 
+[modern.ircdocs](https://modern.ircdocs.horse), 
+[dd.ircdocs](https://dd.ircdocs.horse/refs), 
 [IRC Numeric Replies](https://gist.github.com/proxypoke/2264878)
