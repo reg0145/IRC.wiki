@@ -82,7 +82,6 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `475` ERR_BADCHANNELKEY : 키가 없거나 잘못된 키를 통해 키로 잠금된 채널에 참여하려 했을 때
 - `471` ERR_CHANNELISFULL : `+l` 로 설정되고 이미 가득 찬 채널에 참여하려 했을 때
 - `476` ERR_BADCHANMASK : 지정된 마스크 채널이 잘못되었을 때
-- `443` ERR_USERONCHANNEL : 이미 참여한 채널에 참여하려 할 때
 - `403` ERR_NOSUCHCHANNEL : 주어진 채널 이름이 유효하지 않을 때
 - `405` ERR_TOOMANYCHANNELS : 허용된 최대 수의 채널에 가입한 사용자가 다른 채널에 가입하려고 할 때
 - `332` RPL_TOPIC : 채널 참여 성공시, 채널 주제가 있을 경우
@@ -96,7 +95,6 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `474 <channel> :Cannot join channel (+b)`
 - `475 <channel> :Cannot join channel (+k)`
 - `471 <channel> :Cannot join channel (+l)`
-- `443 <user> <channel> :is already on channel`
 - `403 <channel> :No such channel`
 - `405 <channel> :You have joined too many channels`
 - `332 <channel> :<topic>`
