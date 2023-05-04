@@ -53,6 +53,7 @@ ex) USER guest tolmoon tolsun :Ronnie Reagan
 - `462 :You may not reregister`
 
 # 채널 참여 및 나가기
+## JOIN
 ```
 Command: JOIN
 Parameters: <channel>{,<channel>} [<key>{,<key>}]
@@ -100,7 +101,7 @@ JOIN #<channel1>,#<channel2>               // #channel1, #channel2 참여
 - `332 <channel> :<topic>`
 - `331 <channel> :No topic is set`
 - `353 <channel> :[[@|+]<nick> [[@|+]<nick> [...]]]` : `@` 는 채널의 운영자, `+` 는 보이스 권한의 사용자를 나타냅니다.
-
+## PART
 ```
 Command: PART
 Parameters: <channel>{,<channel>}
