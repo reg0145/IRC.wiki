@@ -317,7 +317,34 @@ ex) invite invited_user #channel
 - `461 <command> :Not enough parameters`
 - `482 <channel> :You're not channel operator`
 
-### MODE
+<br>
+
+### MODE -i (invite only)
+
+클라이언트 메시지:
+
+```bash
+MODE <channel> ±i 
+
+ex) MODE #channel +i // 활성화
+    MODE #channel -i // 비활성화
+```
+
+- `<channel>`: 설정 채널
+
+응답 코드:
+- `:<username>@<servername> MODE #채널 +i` 요청 성공
+- `403` : `ERR_NOSUCHCHANNEL` 채널이 존재하지 않을 경우
+- `442` : `ERR_NOTONCHANNEL` 채널에 참여되어 있지 않을 경우
+- `461` : `ERR_NEEDMOREPARAMS` 파라미터가 충분하지 않을 경우
+- `482` : `ERR_CHANOPRIVSNEEDED` 채널 운영자가 아닌 경우
+
+응답 메시지:
+- `:<username>@<servername> MODE #채널 +i`
+- `403 <channel> :No such channel`
+- `442 <channel> :You're not on that channel`
+- `461 <command> :Not enough parameters`
+- `482 <channel> :You're not channel operator`
 
 
 ## 참고
