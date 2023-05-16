@@ -317,6 +317,9 @@ ex) invite invited_user #channel
 - `461 <command> :Not enough parameters`
 - `482 <channel> :You're not channel operator`
 
+### MODE
+
+
 ## 참고
 [rfc-editor](https://www.rfc-editor.org/rfc/rfc1459), 
 [modern.ircdocs](https://modern.ircdocs.horse), 
